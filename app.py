@@ -3,6 +3,7 @@ from shutdown import calculate_seconds, schedule_shutdown, cancel_shutdown
 import customtkinter as ctk
 from tkinter import messagebox
 import subprocess
+from pathlib import Path
 
 class App(ctk.CTk):
 
@@ -13,6 +14,8 @@ class App(ctk.CTk):
         self.resizable(False, False)
 
         ctk.set_appearance_mode("dark")
+        icon_path = Path(__file__).resolve().parent / "assets" / "icon.ico"
+        self.iconbitmap(str(icon_path))
 
         self.title_label = ctk.CTkLabel(
             self,

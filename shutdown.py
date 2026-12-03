@@ -19,7 +19,15 @@ def calculate_seconds(hours, minutes, seconds):
     return time_in_seconds
 
 def schedule_shutdown(seconds):
-    subprocess.run(["shutdown", "/s", "/t", str(seconds)], check=True)
+    subprocess.run(
+        ["shutdown", "/s", "/t", str(seconds)],
+        check=True,
+        creationflags=subprocess.CREATE_NO_WINDOW
+    )
 
 def cancel_shutdown():
-    subprocess.run(["shutdown", "/a"], check=True)
+    subprocess.run(
+        ["shutdown", "/a"],
+        check=True,
+        creationflags=subprocess.CREATE_NO_WINDOW
+    )
