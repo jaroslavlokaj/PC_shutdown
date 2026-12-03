@@ -1,9 +1,6 @@
 from shutdown import calculate_seconds, schedule_shutdown, cancel_shutdown
+from app import App
 
-seconds = calculate_seconds(0,10,0)
-print(seconds)
-
-schedule_shutdown(seconds)
-input("Press Enter to cancel shutdown...")
-cancel_shutdown()
-print("Shutdown cancelled")
+if __name__ =="__main__":
+    app = App()
+    app.mainloop()
